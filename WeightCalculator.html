@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Price to Weight Calculator</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            width: 300px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+        button {
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        h3 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h3>₹ to Grams Calculator</h3>
+
+    <label>1 Kg Price (₹):</label>
+    <input type="number" id="priceKg" placeholder="Eg: 120">
+
+    <label>Amount (₹):</label>
+    <input type="number" id="amount" placeholder="Eg: 10">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <h4 id="result"></h4>
+</div>
+
+<script>
+function calculate() {
+    var priceKg = document.getElementById("priceKg").value;
+    var amount = document.getElementById("amount").value;
+
+    if (priceKg == "" || amount == "") {
+        document.getElementById("result").innerHTML = "Please enter values";
+        return;
+    }
+
+    var grams = (amount * 1000) / priceKg;
+    document.getElementById("result").innerHTML =
+        "You will get <b>" + grams.toFixed(2) + " grams</b>";
+}
+</script>
+
+</body>
+</html>
